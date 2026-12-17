@@ -1,0 +1,77 @@
+name: Publish Office Suite
+
+on:
+  push:
+    tags:
+      - "com.novaway.office-suite-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-office-suite-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate catalog and Office Suite
+        run: npm run validate
+
+      - name: Build deterministic Office Suite archive
+        run: python scripts/build_plugin.py com.novaway.office-suite --stored
+
+      - name: Verify archive against release catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(node -p 'JSON.parse(require("node:fs").readFileSync("plugins/com.novaway.office-suite/plugin.json", "utf8")).version')"
+          asset="com.novaway.office-suite-${version}.zip"
+          archive="dist/${asset}"
+          expected_sha="$(VERSION="${version}" node -e 'const fs=require("node:fs"); const c=JSON.parse(fs.readFileSync("catalog/index.json", "utf8")); const e=c.entries.find((item) => item.packageId === "com.novaway.office-suite" && item.version === process.env.VERSION); if (!e) process.exit(1); console.log(e.artifacts[0].sha256)')"
+          expected_size="$(VERSION="${version}" node -e 'const fs=require("node:fs"); const c=JSON.parse(fs.readFileSync("catalog/index.json", "utf8")); const e=c.entries.find((item) => item.packageId === "com.novaway.office-suite" && item.version === process.env.VERSION); if (!e) process.exit(1); console.log(e.artifacts[0].size)')"
+          actual_sha="$(sha256sum "${archive}" | cut -d' ' -f1)"
+          actual_size="$(wc -c < "${archive}" | tr -d ' ')"
+          echo "archive sha256=${actual_sha} size=${actual_size}"
+          echo "catalog sha256=${expected_sha} size=${expected_size}"
+          test "${actual_sha}" = "${expected_sha}"
+          test "${actual_size}" = "${expected_size}"
+
+      - name: Create or update GitHub Release and upload archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(node -p 'JSON.parse(require("node:fs").readFileSync("plugins/com.novaway.office-suite/plugin.json", "utf8")).version')"
+          tag="com.novaway.office-suite-v${version}"
+          asset="dist/com.novaway.office-suite-${version}.zip"
+          release_id="$(gh api repos/{owner}/{repo}/releases --paginate -q '.[] | select(.tag_name=="'${tag}'") | .id' | head -n1 || true)"
+          if [ -n "${release_id}" ]; then
+            gh api -X PATCH "repos/{owner}/{repo}/releases/${release_id}" -F draft=false >/dev/null
+          else
+            gh release create "${tag}" --title "NovaWay Office Suite ${version}" --notes "NovaWay Office Workbench ${version}."
+          fi
+          gh release upload "${tag}" "${asset}" --clobber
+
+      - name: Verify public GitHub download
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(node -p 'JSON.parse(require("node:fs").readFileSync("plugins/com.novaway.office-suite/plugin.json", "utf8")).version')"
+          asset="com.novaway.office-suite-${version}.zip"
+          url="https://github.com/NovaWay-AI/novaway-plugins/releases/download/com.novaway.office-suite-v${version}/${asset}"
+          curl --fail --location --silent --show-error --retry 5 --retry-delay 5 --retry-all-errors "${url}" -o "${RUNNER_TEMP}/${asset}"
+          expected_sha="$(VERSION="${version}" node -e 'const fs=require("node:fs"); const c=JSON.parse(fs.readFileSync("catalog/index.json", "utf8")); console.log(c.entries.find((item) => item.packageId === "com.novaway.office-suite" && item.version === process.env.VERSION).artifacts[0].sha256)')"
+          actual_sha="$(sha256sum "${RUNNER_TEMP}/${asset}" | cut -d' ' -f1)"
+          test "${actual_sha}" = "${expected_sha}"

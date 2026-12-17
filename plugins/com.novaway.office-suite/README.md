@@ -5,7 +5,7 @@
 ## 内置能力
 
 - 9 个办公 Primary Agent：文档整理、PPT 生成、表格分析、视觉设计、网页看板、AI 会议、AI 资料库、AI 任务、AI 沟通；
-- 14 个 Office Skill：9 个办公 Skill、PPT Workflow（上游 PPT Master），以及 Anthropic 官方 DOCX/PDF/PPTX/XLSX 技能；
+- 9 个面向办公任务的 Office Skill、1 个内部路由 Skill、PPT Workflow（上游 PPT Master），以及 Anthropic 官方 DOCX/PDF/PPTX/XLSX 技能；
 - `ppt-workflow`：PPT Master 原生可编辑 PPTX 生成、重建、美化、模板和编辑资源；
 - `workbench-status`：验证工作台贡献已经被实时注册；
 - `office-workbench-check`：验证命令；
@@ -32,7 +32,7 @@ Creova/forge 是 NovaWay 的宿主核心模式。办公工作台只是聚焦办�
 npm run build:office
 ```
 
-构建产物是 `dist/com.novaway.office-suite-0.3.1.zip`。
+构建产物是 `dist/com.novaway.office-suite-0.3.2.zip`。
 
 ## Anthropic 官方办公技能
 

@@ -41,7 +41,7 @@
     {
       "packageId": "com.novaway.office-suite",
       "name": "office-suite",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "description": "NovaWay 办公工作台：文档、演示、数据、视觉、网页、会议、资料、任务、沟通，以及 Anthropic 官方 DOCX/PDF/PPTX/XLSX 文档技能和内置 PPT Master。",
       "path": "plugins/com.novaway.office-suite",
       "categories": [
@@ -69,7 +69,7 @@
       "packageId": "com.novaway.operations-suite",
       "name": "operations-suite",
       "version": "1.0.2",
-      "description": "NovaWay 运营工作台：选题、创作、预检、发布和数据复盘。",
+      "description": "NovaWay 运营工作台：账号矩阵、统一登录状态、选题、创作、预检、发布和数据复盘。",
       "path": "plugins/com.novaway.operations-suite",
       "categories": [
         "productivity",

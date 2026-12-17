@@ -6,7 +6,11 @@ export default (api) => ({
         packageId: api.id,
         capabilities: {
           agents: 9,
-          skills: 14,
+          skills: 15,
+          officeSkills: 9,
+          internalSkills: 1,
+          presentationSkills: 1,
+          formatSkills: 4,
           tools: ["workbench-status"],
           commands: ["office-workbench-check"],
           pptMaster: "bundled",

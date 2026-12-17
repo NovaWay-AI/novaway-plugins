@@ -22,6 +22,14 @@ metadata:
 
 PPT Master is a routed presentation workflow. This entry owns global execution discipline and route selection only; each selected route owns its procedure.
 
+## Host Integration Boundary (NovaWay Office Suite)
+
+When invoked through NovaWay's `office-ppt` agent, this bundled Skill is already the selected presentation engine. Do not call `workbench-status` or search MCP/tool inventories to reconfirm that it is bundled, and do not ask the user to choose PPT Master or manually trigger it. Invoke the host skill-loading mechanism and proceed directly to route selection. A discovery check is warranted only if the actual load call fails; report that concrete error and stop rather than creating a substitute DOCX artifact.
+
+The user-facing contract is PPTX-first: when an actual deck is requested, never save a planning note, outline, confirmation checklist, or status report as a DOCX or office artifact card, and never replace requested file generation with instructions for the user to paste a plan into PPT Master. Stage confirmations belong only in the host confirmation UI or chat. Follow the selected profile's interaction contract: Quick has no confirmation/approval pause and decides unspecified details itself; Default executes each route-defined gate (including separate Stage 1/Stage 2 gates) without skipping or collapsing them, reuses known answers, and does not repeat a settled capability/tool question. Intermediate status belongs in concise chat text; only the actual requested deliverable is an artifact.
+
+When a required clarification is handled in chat, use the host `question` interaction when available and collect independent decisions together. Do not duplicate a question already owned by the active PPT Master confirmation UI; honor that UI as the sole confirmation surface for its stage.
+
 ## Mandatory Load Order
 
 **Hard rule — paths before commands**: Retain the host-provided absolute

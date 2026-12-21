@@ -1,4 +1,5 @@
 """Create a new editable document from JSON in the current workspace."""
+from contextlib import contextmanager
 import json
 import sys
 import shutil
@@ -15,15 +16,29 @@ def workspace_file(value):
     return path
 
 
-def main(source, destination):
-    data = json.loads(workspace_file(source).read_text(encoding="utf-8-sig"))
-    output = workspace_file(destination)
-    kind = output.suffix.lower()
+@contextmanager
+def publish(output):
     if output.exists():
         raise FileExistsError(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as directory:
         stage = Path(directory) / output.name
+        yield stage
+        with stage.open("rb") as source_file, output.open("xb") as final:
+            try:
+                shutil.copyfileobj(source_file, final)
+                final.flush()
+            except OSError:
+                final.close()
+                output.unlink(missing_ok=True)
+                raise
+
+
+def main(source, destination):
+    data = json.loads(workspace_file(source).read_text(encoding="utf-8-sig"))
+    output = workspace_file(destination)
+    kind = output.suffix.lower()
+    with publish(output) as stage:
         if kind == ".docx" and data.get("sections"):
             from docx import Document
             word_create(stage, data["title"], data["sections"])
@@ -50,14 +65,6 @@ def main(source, destination):
             summary = {"slides": len(result.slides), "visual_review": False}
         else:
             raise ValueError("Expected .docx sections, .xlsx sheets or .pptx slides")
-        with stage.open("rb") as source_file, output.open("xb") as final:
-            try:
-                shutil.copyfileobj(source_file, final)
-                final.flush()
-            except OSError:
-                final.close()
-                output.unlink(missing_ok=True)
-                raise
     print(json.dumps({"file": output.relative_to(Path.cwd().resolve()).as_posix(), **summary}))
 
 

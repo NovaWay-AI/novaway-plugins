@@ -1,4 +1,4 @@
-# Office Copilot 4.4.0
+# Office Copilot 4.4.1
 
 直接采用 Office Copilot 的主控、34 个专业角色、参考规范、模板和工作流。沿用市场包 com.novaway.office-suite、清单名 office-suite 和工作台 zen。唯一入口 office-suite_coordinator，默认技能 office-suite_office-copilot。插件根目录是技能资源目录。
 

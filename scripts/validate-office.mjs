@@ -76,6 +76,7 @@ for (const agent of agents) {
 for (const tool of [
   "task",
   "office_document_read",
+  "office_document_create",
   "office_document_edit",
   "office_document_export",
   "office_pptx_read",

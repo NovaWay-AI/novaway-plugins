@@ -1,6 +1,6 @@
 {
   "name": "office-suite",
-  "version": "4.4.2",
+  "version": "4.4.3",
   "apiVersion": 2,
   "kind": "declarative",
   "description": "Office Copilot 办公工作台。由一个主控调度 34 个专业角色，支持合同对照、表格对账、经营汇报、会议跟进和跨文件交付。",
@@ -22,6 +22,7 @@
           "read",
           "skill",
           "office_document_read",
+          "office_document_create",
           "office_document_edit",
           "office_document_export"
         ],
@@ -75,6 +76,7 @@
           "read",
           "skill",
           "office_document_read",
+          "office_document_create",
           "office_document_edit",
           "office_document_export",
           "office_pptx_read",
@@ -130,6 +132,7 @@
           "read",
           "skill",
           "office_document_read",
+          "office_document_create",
           "office_document_edit",
           "office_document_export"
         ],
@@ -157,6 +160,7 @@
           "read",
           "skill",
           "office_document_read",
+          "office_document_create",
           "office_document_edit",
           "office_document_export",
           "office_pptx_read",
@@ -407,6 +411,7 @@
           "read",
           "skill",
           "office_document_read",
+          "office_document_create",
           "office_document_edit",
           "office_document_export"
         ],
@@ -434,6 +439,7 @@
           "read",
           "skill",
           "office_document_read",
+          "office_document_create",
           "office_document_edit",
           "office_document_export"
         ],
@@ -461,6 +467,7 @@
           "read",
           "skill",
           "office_document_read",
+          "office_document_create",
           "office_document_edit",
           "office_document_export"
         ],
@@ -488,6 +495,7 @@
           "read",
           "skill",
           "office_document_read",
+          "office_document_create",
           "office_document_edit",
           "office_document_export"
         ],
@@ -649,6 +657,7 @@
           "read",
           "skill",
           "office_document_read",
+          "office_document_create",
           "office_document_edit",
           "office_document_export"
         ],
@@ -702,6 +711,7 @@
           "read",
           "skill",
           "office_document_read",
+          "office_document_create",
           "office_document_edit",
           "office_document_export",
           "office_pptx_read",
@@ -757,6 +767,7 @@
           "read",
           "skill",
           "office_document_read",
+          "office_document_create",
           "office_document_edit",
           "office_document_export",
           "office_pptx_read",
@@ -786,6 +797,7 @@
           "read",
           "skill",
           "office_document_read",
+          "office_document_create",
           "office_document_edit",
           "office_document_export",
           "office_pptx_read",
@@ -815,6 +827,7 @@
           "read",
           "skill",
           "office_document_read",
+          "office_document_create",
           "office_document_edit",
           "office_document_export"
         ],
@@ -1057,6 +1070,7 @@
           "read",
           "skill",
           "office_document_read",
+          "office_document_create",
           "office_document_edit",
           "office_document_export"
         ],

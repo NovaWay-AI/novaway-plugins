@@ -1,5 +1,17 @@
 # 创建可编辑文件
 
+## 宿主直接创建
+
+调用 office_document_create，每次传入一个新文件的路径、标题和内容。示例数据须替换为真实业务数据。
+
+- {"filePath":"简报.docx","title":"月报","sections":[{"heading":"销售","text":"当月销量 12 件","table":[["月份","销量"],["一月",12]]}]}
+- {"filePath":"明细.xlsx","title":"销量","sheets":[{"name":"明细","rows":[["月份","销量"],["一月",12],["合计",{"formula":"=SUM(B2:B2)"}]]}]}
+- {"filePath":"汇报.pptx","title":"销售","slides":[{"title":"本月进展","lines":["进展说明"]},{"title":"月度销量","chart":{"categories":["一月"],"series":[{"name":"数量","values":[12]}]}}]}
+
+每页仅选择 lines、table、chart 之一。创建后重读内容，公式需要 Excel 实际重算才能确认结果。若某份文件失败，仅处理该份，保留其他成果。
+
+## 兼容旧版宿主或超出工具能力时使用以下脚本参数
+
 在工作区运行 "<隔离解释器>" "<技能目录>/scripts/create_office.py" "任务.json" "成果.docx"。PowerShell 使用调用运算符 &。路径单独传参，输出使用新文件名。单文件时每份 JSON 描述一份文件，组合交付见下方 files 格式。以下为结构示例，不是业务数据。
 
 - DOCX 用 {"title":"简报","sections":[["结论","正文"],["建议","正文"]]}。

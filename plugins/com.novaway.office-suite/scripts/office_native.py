@@ -14,6 +14,9 @@ def word_create(path,title,sections):
     from docx.oxml.ns import qn
 
     d = Document()
+    for setting in d.settings.element.iter(qn("w:compatSetting")):
+        if setting.get(qn("w:name")) == "compatibilityMode":
+            setting.set(qn("w:val"), "15")
     normal = d.styles["Normal"]
     normal.font.name = "Calibri"
     normal.font.size = Pt(11)
@@ -47,7 +50,7 @@ def ppt_create(path,title,slides):
     from pptx import Presentation
     from pptx.util import Inches, Pt
     from pptx.dml.color import RGBColor
-    from pptx.enum.shapes import MSO_SHAPE
+    from pptx.enum.chart import XL_LABEL_POSITION
     from pptx.chart.data import CategoryChartData
     from pptx.enum.chart import XL_CHART_TYPE
     r=Presentation(); r.slide_width=Inches(13.333); r.slide_height=Inches(7.5)
@@ -71,7 +74,20 @@ def ppt_create(path,title,slides):
                 if len(values) != len(c["categories"]):
                     raise ValueError(f"Slide {number}: chart categories and values differ")
                 data.add_series(name, values)
-            s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(.8), Inches(1.5), Inches(11.7), Inches(5.3),data)
+            chart = s.shapes.add_chart(
+                XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(.8), Inches(1.5), Inches(11.7), Inches(5.3), data
+            ).chart
+            chart.has_legend = len(c["series"]) > 1
+            plot = chart.plots[0]
+            plot.vary_by_categories = False
+            if len(c["categories"]) * len(c["series"]) <= 16:
+                plot.has_data_labels = True
+                plot.data_labels.position = XL_LABEL_POSITION.OUTSIDE_END
+                plot.data_labels.font.size = Pt(14)
+                plot.data_labels.font.bold = True
+            for series, color in zip(chart.series, ("225B9B", "158677", "DB842C", "705CAB")):
+                series.format.fill.solid()
+                series.format.fill.fore_color.rgb = RGBColor.from_string(color)
         elif item.get('table'):
             rows = item["table"]
             if not rows[0] or any(len(row) != len(rows[0]) for row in rows):

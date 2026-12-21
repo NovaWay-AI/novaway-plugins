@@ -23,6 +23,8 @@ def create(destination, sheets):
                     if re.search(r"(?i)(?:\b(?:WEBSERVICE|HYPERLINK|RTD|DDE|CALL|REGISTER\.ID|IMAGE)\s*\(|[|\[\]])", formula):
                         raise ValueError("External or unsupported formula reference")
                     cell.value = formula
+                    if value.get("format") == "percent":
+                        cell.number_format = "0.0%"
                 else:
                     cell.value = value
                     if isinstance(value, str):

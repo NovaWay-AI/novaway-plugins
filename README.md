@@ -25,7 +25,7 @@ NovaWay 客户端从本仓库读取 `catalog/index.json`，根据目录中的 ar
 
 - `com.novaway.agency-agents@1.0.0`：184 个 Agency AI 员工 Agent，覆盖研究、设计、工程、产品、项目、营销、销售与专项能力；
 - `com.novaway.mcp-suite@1.0.0`：官方 MCP 基础连接器，包含浏览器、Context7、Memory、Sequential Thinking 和腾讯文档；
-- `com.novaway.office-suite@0.3.1`：完整办公工作台，包含 9 个 Agent、14 个 Office Skill（含 Anthropic 官方 DOCX/PDF/PPTX/XLSX 技能）、Tool、Command 和内置 PPT Workflow；
+- `com.novaway.office-suite` 已切换为 Office Copilot 4.4.0。
 - `com.novaway.powersnexus@1.1.4`：工程技能库，L0/L1 使用 grill-me 轻量门禁，L2+ 使用设计、计划与验证流程。
 
 两个 Smoke 测试插件已经从源码、stable/local catalog、Release artifact、发布流程 和公开验收入口全部移除，不再作为市场插件展示。
@@ -56,14 +56,9 @@ NovaWay 客户端从本仓库读取 `catalog/index.json`，根据目录中的 ar
 
 - 构建：`npm run build:mcp`，生成 `dist/com.novaway.mcp-suite-1.0.0.zip`。
 - 腾讯文档使用环境变量 `TENCENT_DOCS_TOKEN`。
-`plugins/com.novaway.office-suite` 是完整办公工作台，包含 9 个 Agent、14 个 Office Skill（9 个 NovaWay 办公 Skill、内置 PPT Master，以及 Anthropic 官方 DOCX/PDF/PPTX/XLSX Skill）、一个安全 Tool 和一个 Command，并声明动态 `office` 工作台元数据。安装后的贡献使用 `office-suite_` 命名空间。
+### Office Copilot
 
-- 构建：`npm run build:office`，生成 `dist/com.novaway.office-suite-0.3.1.zip`。
-- NovaWay 源码仓库中，从 `packages/novaway` 运行：`NOVAWAY_OFFICE_PLUGIN_ARCHIVE=<ZIP绝对路径> bun test test/plugin/office-marketplace.test.ts`。
-- 测试使用真实 ZIP、安装器、发现/激活、Agent/Skill/Tool/Command 服务与停用流程；仅下载传输被替换为本地字节，不访问远程 artifact。
-- PPT Workflow 的 13,091 个资源文件、上游许可证、署名和来源元数据随 Office Suite 一起发布，NovaWay 技能运行时 ID 为 `office-suite_ppt-workflow`；Anthropic 官方技能目录同时保留各自的 `LICENSE.txt` 和必要脚本，运行时 ID 分别为 `office-suite_anthropic-docx`、`office-suite_anthropic-pdf`、`office-suite_anthropic-pptx`、`office-suite_anthropic-xlsx`；不再存在 `com.novaway.ppt-master` 独立市场条目，也不需要单独安装。
-- Creova/forge 是宿主核心模式。办公工作台只是聚焦视图；在 Manifest capability 和宿主安全边界内，Creova 可以直接发现并自主调用已安装的 Office Agent、Skill、Tool、Command 和内置 PPT Master。
-- 宿主已移除内置办公 Agent/Skill 注册与回退；办公场景仅路由到已激活的插件贡献，未安装时提示安装而非降级。真实模型生成 Office 文件的产物验收仍需在客户端单独进行。
+`plugins/com.novaway.office-suite` 提供统一主控、34 个专业角色、一个根技能和一个能力检查命令。使用 `bun run index:local` 更新本地目录，`bun run build:office` 构建版本化归档。发布时先上传 Release 并核对下载摘要，再更新两个 stable 目录。
 
 每个官方插件目录都可以在 `assets/icon.svg` 提供头像，并在 catalog 条目中配置 HTTPS `icon` 地址。客户端优先加载该头像，加载失败时回退到 NovaWay 自动图标；头像只影响展示，不会改变插件权限。
 

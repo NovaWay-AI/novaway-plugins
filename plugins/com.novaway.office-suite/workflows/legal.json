@@ -1,0 +1,27 @@
+{
+  "id": "legal",
+  "scope": "合同初审、条款对比",
+  "steps": [
+    {
+      "id": "intake",
+      "role": "coordinator"
+    },
+    {
+      "id": "execute",
+      "role": "legal",
+      "depends_on": [
+        "intake"
+      ]
+    },
+    {
+      "id": "review",
+      "role": "reviewer",
+      "depends_on": [
+        "execute"
+      ]
+    }
+  ],
+  "acceptance": "标明司法辖区、条款位置及不确定性；由专业人士最终复核",
+  "output": "风险清单",
+  "status": "unverified"
+}

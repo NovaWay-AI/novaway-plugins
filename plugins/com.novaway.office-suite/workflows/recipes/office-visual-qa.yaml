@@ -1,0 +1,35 @@
+id: office.visual.qa
+name: Visual QA for Office files using host export
+input:
+  required: [filePath, format, pages]
+steps:
+  - id: structural_read
+    action: call_format_appropriate_read_tool
+  - id: render_pages
+    tool: office_document_export
+    args:
+      filePath: "$input.filePath"
+      target: png
+      page: "$page.number"
+      outputPath: "$page.previewPath"
+    foreach: "$input.pages"
+  - id: inspect
+    action: inspect_each_rendered_page_for_clipping_overlap_readability_and_alignment
+    requires: [render_pages]
+  - id: map_issues
+    action: map_visual_issues_to_native_objects_where_supported
+    requires: [inspect, structural_read]
+  - id: fix
+    action: apply_minimal_native_edits_only_after_permission
+    requires: [map_issues]
+  - id: rerender
+    action: rerender_changed_pages_and_compare
+    requires: [fix]
+  - id: report
+    action: assign_structure_render_calculation_and_roundtrip_acceptance_labels
+    requires: [rerender]
+rules:
+  - PNGs are preview artifacts only; keep DOCX/XLSX/PPTX editable source as the deliverable.
+  - Render success alone is not visual acceptance; inspect every required preview.
+  - Use 1-based page numbers for export.
+  - If a renderer or image inspection capability is unavailable, mark visual QA blocked/not-tested.

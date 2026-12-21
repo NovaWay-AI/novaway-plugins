@@ -1,0 +1,44 @@
+id: office.pptx.full_deck_redesign
+name: Redesign an existing editable PowerPoint deck
+input:
+  required: [filePath, designBrief]
+steps:
+  - id: inventory
+    tool: office_pptx_read
+    args: {filePath: "$input.filePath"}
+  - id: classify
+    action: classify_slides_by_role_and_inventory_native_objects
+    requires: [inventory]
+  - id: design_system
+    action: propose_theme_typography_spacing_and_color_tokens
+    requires: [classify, "$input.designBrief"]
+  - id: change_plan
+    action: map_each_change_to_real_shape_ids_and_supported_schema
+    requires: [design_system]
+  - id: approval
+    action: request_confirmation_for_bulk_or_destructive_changes
+    requires: [change_plan]
+  - id: edit
+    tool: office_pptx_edit
+    args:
+      filePath: "$input.filePath"
+      texts: "$change_plan.texts"
+      shapes: "$change_plan.shapes"
+      slides: "$change_plan.slides"
+      structure: "$change_plan.structure"
+    requires: [approval]
+  - id: verify_structure
+    tool: office_pptx_read
+    args: {filePath: "$input.filePath"}
+    requires: [edit]
+  - id: visual_check
+    action: render_and_review_if_host_renderer_is_available_otherwise_mark_visual_qa_pending
+    requires: [verify_structure]
+  - id: report
+    action: report_native_object_integrity_and_unverified_visual_issues
+    requires: [visual_check]
+rules:
+  - Do not rasterize entire slides.
+  - Do not invent shape IDs or unsupported shape kinds.
+  - Preserve master/theme/animation parts unless an explicit supported operation changes them.
+  - Structural read-back is not a substitute for rendered visual inspection.

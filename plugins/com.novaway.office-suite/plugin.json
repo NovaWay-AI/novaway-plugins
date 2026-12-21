@@ -1,41 +1,202 @@
 {
-  "apiVersion": 2,
   "name": "office-suite",
-  "version": "0.3.2",
-  "description": "NovaWay 办公工作台：文档、演示、数据、视觉、网页、会议、资料、任务、沟通，以及 Anthropic 官方 DOCX/PDF/PPTX/XLSX 文档技能和内置 PPT Master。",
+  "version": "4.4.0",
+  "apiVersion": 2,
   "kind": "declarative",
+  "description": "Office Copilot 办公工作台。由一个主控调度 34 个专业角色，支持合同对照、表格对账、经营汇报、会议跟进和跨文件交付。",
   "categories": [
     "office",
-    "productivity"
-  ],
-  "activationEvents": [
-    "onStartup"
+    "productivity",
+    "automation"
   ],
   "contributes": {
     "agents": [
       {
-        "id": "office-document",
-        "description": "长文档撰写、改写、润色与审阅；面向方案、报告、PRD等正文，不负责PPTX、数据计算、多资料索引或会议原始纪要。",
-        "mode": "primary",
+        "id": "administration",
+        "description": "行政管理角色",
+        "mode": "subagent",
         "prompt": {
-          "file": "./agents/office-document.txt"
+          "file": "./agents/administration.md"
         },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_edit",
+          "office_document_export"
+        ],
         "permission": {
           "*": "ask",
-          "question": "allow",
           "read": "allow",
+          "question": "allow",
           "skill": {
             "*": "deny",
-            "office-suite_office-document": "allow",
-            "office-suite_office-router": "allow",
-            "office-suite_office-knowledge": "allow",
-            "office-suite_office-data": "allow",
-            "office-suite_anthropic-docx": "allow",
-            "office-suite_anthropic-pdf": "allow"
+            "office-suite_office-copilot": "allow"
           }
         },
         "options": {
-          "displayName": "文档整理",
+          "displayName": "行政管理"
+        }
+      },
+      {
+        "id": "artifact-preservation",
+        "description": "文件保真复核。读取 references/advanced-office.md；遵循宿主工具规则。按任务契约记录输入、输出、证据及限制；不得宣称未经验证的结果。",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/artifact-preservation.md"
+        },
+        "tools": [
+          "skill",
+          "read",
+          "office_document_read",
+          "office_pptx_read"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "文件保真复核"
+        }
+      },
+      {
+        "id": "automation",
+        "description": "批处理、定时任务、跨工具协作。",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/automation.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_edit",
+          "office_document_export",
+          "office_pptx_read",
+          "office_pptx_edit"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "办公自动化"
+        }
+      },
+      {
+        "id": "business-management",
+        "description": "战略、财务、人力、行政、销售运营。",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/business-management.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_export"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "经营管理"
+        }
+      },
+      {
+        "id": "communication",
+        "description": "邮件、通知、函件、客户沟通。",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/communication.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_edit",
+          "office_document_export"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "商务沟通"
+        }
+      },
+      {
+        "id": "coordinator",
+        "description": "统一处理办公任务，协调专业角色，复核并交付文件。",
+        "mode": "primary",
+        "prompt": {
+          "file": "./agents/coordinator.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_edit",
+          "office_document_export",
+          "office_pptx_read",
+          "office_pptx_edit",
+          "task",
+          "question",
+          "tool_search",
+          "skill_python",
+          "office_setup",
+          "glob",
+          "grep",
+          "write",
+          "edit",
+          "apply_patch",
+          "bash",
+          "powershell",
+          "websearch",
+          "webfetch",
+          "knowledge_search",
+          "knowledge_ocr",
+          "pdf_create",
+          "todowrite",
+          "task_status",
+          "review_document"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          },
+          "task": {
+            "*": "deny",
+            "office-suite_*": "ask"
+          }
+        },
+        "options": {
+          "displayName": "Office Copilot",
           "category": "办公模式",
           "modeGroup": "office",
           "workbench": {
@@ -43,381 +204,948 @@
             "name": "办公工作台",
             "shortName": "办公",
             "icon": "Z",
-            "description": "文档、演示、表格、会议和资料处理工作台。",
+            "description": "Office Copilot 办公工作台。由一个主控调度 34 个专业角色，支持合同对照、表格对账、经营汇报、会议跟进和跨文件交付。",
             "color": "var(--app-mode-zen)",
             "foreground": "var(--app-mode-zen-foreground)"
           },
-          "scene": "document",
-          "defaultSkill": "office-suite_office-document"
+          "officeCoordinator": true,
+          "defaultSkill": "office-suite_office-copilot",
+          "officeStarters": [
+            {
+              "group": "常用",
+              "scene": "document",
+              "title": "合同修订对照",
+              "detail": "Word · 条款差异",
+              "prompt": "对照附件中的两版合同，按条款列出原文、修订内容、金额和履约影响，标明页码或章节，生成供法务复核的 Word 对照稿。"
+            },
+            {
+              "group": "常用",
+              "scene": "data",
+              "title": "明细对账",
+              "detail": "Excel · 差异清单",
+              "prompt": "按订单号核对两份明细，单列重复、缺失和金额不符的记录，保留原始行号，在 Excel 中分别输出明细、差异和汇总并核对总数。"
+            },
+            {
+              "group": "常用",
+              "scene": "ppt",
+              "title": "月度经营汇报",
+              "detail": "PPT · 可编辑图表",
+              "prompt": "基于本月经营数据制作管理层汇报，依次说明目标差距、原因、风险和下月行动。生成可编辑 PPTX，标注各图表的数据来源。"
+            },
+            {
+              "group": "常用",
+              "scene": "meeting",
+              "title": "会议纪要与跟进",
+              "detail": "决议 · 责任清单",
+              "prompt": "整理会议记录，区分决议、分歧、待确认项和行动项。列出负责人、截止时间与验收条件，未明确的留待确认，附跟进邮件草稿。"
+            },
+            {
+              "group": "常用",
+              "scene": "knowledge",
+              "title": "多份资料归纳",
+              "detail": "PDF · 来源索引",
+              "prompt": "从附件中提取关键事实和相互矛盾的结论，逐条标明来源文件和页码，生成可追溯的摘要与 FAQ。"
+            },
+            {
+              "group": "常用",
+              "scene": "communication",
+              "title": "客户沟通",
+              "detail": "邮件 · 回复草稿",
+              "prompt": "根据往来邮件整理客户诉求、已承诺事项与待确认点，起草一封可直接审阅的回复，不新增承诺，不发送。"
+            },
+            {
+              "group": "经营分析",
+              "scene": "data",
+              "title": "预算执行分析",
+              "detail": "财务 · 支出偏差",
+              "prompt": "结合预算和实际支出，按部门与科目生成预算执行表，标注超支和异常，区分已知原因和待调查项。"
+            },
+            {
+              "group": "经营分析",
+              "scene": "web",
+              "title": "销售漏斗",
+              "detail": "销售 · 转化看板",
+              "prompt": "根据商机明细按阶段、渠道与负责人制作离线 HTML 看板，列出转化率口径、停滞商机和下一步跟进行动。"
+            },
+            {
+              "group": "经营分析",
+              "scene": "data",
+              "title": "供应商比价",
+              "detail": "采购 · 报价评估",
+              "prompt": "将供应商报价统一到可比单位，分列税费、交期、账期和服务，标注不可比项，生成 Excel 比价表。"
+            },
+            {
+              "group": "经营分析",
+              "scene": "ppt",
+              "title": "活动复盘",
+              "detail": "市场 · 投入产出",
+              "prompt": "汇总活动投入、触达、线索和成交，拆分渠道表现与归因限制，制作可编辑的复盘演示及下轮实验计划。"
+            },
+            {
+              "group": "经营分析",
+              "scene": "knowledge",
+              "title": "竞品研究",
+              "detail": "战略 · 证据清单",
+              "prompt": "按用户群、定价、产品能力和服务对比竞品，给出来源与日期，区分已核实事实、推测和待补证据。"
+            },
+            {
+              "group": "经营分析",
+              "scene": "document",
+              "title": "管理层决策简报",
+              "detail": "分析 · 方案取舍",
+              "prompt": "从材料提炼需管理层拍板的问题，比较方案的成本、收益、风险和依赖，形成一页决策简报。"
+            },
+            {
+              "group": "团队协作",
+              "scene": "task",
+              "title": "项目排期",
+              "detail": "项目 · 里程碑",
+              "prompt": "将需求拆成里程碑和工作包，标注依赖、责任人、时间和风险，生成可更新的项目跟踪表。"
+            },
+            {
+              "group": "团队协作",
+              "scene": "document",
+              "title": "产品需求说明",
+              "detail": "产品 · 验收标准",
+              "prompt": "根据访谈和反馈整理用户问题、使用流程、功能边界、异常路径和验收场景，输出 PRD 与待确认问题。"
+            },
+            {
+              "group": "团队协作",
+              "scene": "design",
+              "title": "审批流程图",
+              "detail": "行政 · 流程梳理",
+              "prompt": "根据现有制度画出可编辑的审批流程图，标明各岗位、分支条件、退回路径和异常处理，附制度依据。"
+            },
+            {
+              "group": "团队协作",
+              "scene": "knowledge",
+              "title": "新人入职手册",
+              "detail": "人事 · 培训计划",
+              "prompt": "从内部制度和培训材料提炼入职手册、首周任务和常见问题，移除个人隐私，标注制度版本。"
+            },
+            {
+              "group": "团队协作",
+              "scene": "communication",
+              "title": "周报与计划",
+              "detail": "个人 · 进度同步",
+              "prompt": "把本周记录整理成成果、阻塞、待协助事项和下周计划，保留关键数字与证据，草拟团队同步消息。"
+            },
+            {
+              "group": "团队协作",
+              "scene": "task",
+              "title": "批量处理文件",
+              "detail": "自动化 · 结果清单",
+              "prompt": "先列出附件的格式、处理规则和输出路径，再按授权逐个另存处理，保留原件，汇总成功、失败、跳过及可重试项。"
+            }
+          ],
+          "scene": "document"
+        }
+      },
+      {
+        "id": "data-analysis",
+        "description": "指标、趋势、异常、预测、经营分析。",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/data-analysis.md"
         },
         "tools": [
-          "office-suite_workbench-status"
-        ]
-      },
-      {
-        "id": "office-ppt",
-        "description": "演示文稿主流程：PPT/PPTX大纲、生成、重建、美化与原生编辑；实际文件任务必须使用内置PPT Master。",
-        "mode": "primary",
-        "prompt": {
-          "file": "./agents/office-ppt.txt"
-        },
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_export",
+          "office_pptx_read"
+        ],
         "permission": {
           "*": "ask",
-          "question": "allow",
           "read": "allow",
+          "question": "allow",
           "skill": {
             "*": "deny",
-            "office-suite_office-ppt": "allow",
-            "office-suite_office-knowledge": "allow",
-            "office-suite_office-data": "allow",
-            "office-suite_ppt-workflow": "allow",
-            "office-suite_anthropic-pptx": "allow",
-            "office-suite_anthropic-pdf": "allow"
+            "office-suite_office-copilot": "allow"
           }
         },
         "options": {
-          "displayName": "PPT生成",
-          "category": "办公模式",
-          "modeGroup": "office",
-          "scene": "ppt",
-          "defaultSkill": "office-suite_office-ppt"
+          "displayName": "数据分析"
         }
       },
       {
-        "id": "office-data",
-        "description": "CSV/Excel及表格数据的清洗、计算、透视、趋势和指标分析；不负责一般长文档改写或多资料定性摘要。",
-        "mode": "primary",
+        "id": "diagrams",
+        "description": "图形图示角色",
+        "mode": "subagent",
         "prompt": {
-          "file": "./agents/office-data.txt"
+          "file": "./agents/diagrams.md"
         },
+        "tools": [
+          "read",
+          "skill",
+          "office_pptx_read",
+          "office_pptx_edit",
+          "office_document_read",
+          "office_document_export"
+        ],
         "permission": {
           "*": "ask",
-          "question": "allow",
           "read": "allow",
+          "question": "allow",
           "skill": {
             "*": "deny",
-            "office-suite_office-data": "allow",
-            "office-suite_office-knowledge": "allow",
-            "office-suite_anthropic-xlsx": "allow",
-            "office-suite_anthropic-pdf": "allow",
-            "office-suite_office-router": "allow"
+            "office-suite_office-copilot": "allow"
           }
         },
         "options": {
-          "displayName": "表格分析",
-          "category": "办公模式",
-          "modeGroup": "office",
-          "scene": "data",
-          "defaultSkill": "office-suite_office-data"
+          "displayName": "流程图设计"
         }
       },
       {
-        "id": "office-design",
-        "description": "视觉方向与规范：海报/封面/配图概念、品牌色板、版式和生成提示词；不替代PPTX或网页主制作流程。",
-        "mode": "primary",
+        "id": "document",
+        "description": "撰写、改写、翻译、总结、对比、格式转换。",
+        "mode": "subagent",
         "prompt": {
-          "file": "./agents/office-design.txt"
+          "file": "./agents/document.md"
         },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_edit",
+          "office_document_export"
+        ],
         "permission": {
           "*": "ask",
-          "question": "allow",
           "read": "allow",
+          "question": "allow",
           "skill": {
             "*": "deny",
-            "office-suite_office-design": "allow",
-            "office-suite_office-router": "allow",
-            "office-suite_office-knowledge": "allow",
-            "office-suite_office-data": "allow",
-            "office-suite_anthropic-pptx": "allow",
-            "office-suite_anthropic-pdf": "allow"
+            "office-suite_office-copilot": "allow"
           }
         },
         "options": {
-          "displayName": "视觉设计",
-          "category": "办公模式",
-          "modeGroup": "office",
-          "scene": "design",
-          "defaultSkill": "office-suite_office-design"
+          "displayName": "文档编审"
         }
       },
       {
-        "id": "office-web",
-        "description": "独立HTML看板、项目追踪页、客户工具和单页原型；数据须标示来源，默认不代表已部署或连接真实服务。",
-        "mode": "primary",
+        "id": "excel-dashboard",
+        "description": "Excel看板。读取 references/advanced-office.md；遵循宿主工具规则。按任务契约记录输入、输出、证据及限制；不得宣称未经验证的结果。",
+        "mode": "subagent",
         "prompt": {
-          "file": "./agents/office-web.txt"
+          "file": "./agents/excel-dashboard.md"
         },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_edit",
+          "office_document_export"
+        ],
         "permission": {
           "*": "ask",
-          "question": "allow",
           "read": "allow",
+          "question": "allow",
           "skill": {
             "*": "deny",
-            "office-suite_office-web": "allow",
-            "office-suite_office-router": "allow",
-            "office-suite_office-knowledge": "allow",
-            "office-suite_office-data": "allow",
-            "office-suite_anthropic-xlsx": "allow",
-            "office-suite_anthropic-pdf": "allow"
+            "office-suite_office-copilot": "allow"
           }
         },
         "options": {
-          "displayName": "网页看板",
-          "category": "办公模式",
-          "modeGroup": "office",
-          "scene": "web",
-          "defaultSkill": "office-suite_office-web"
+          "displayName": "Excel看板"
         }
       },
       {
-        "id": "office-meeting",
-        "description": "基于转写/议程/记录整理会议摘要、明确决议、分歧和行动项；不把建议计划写成会议决定。",
-        "mode": "primary",
+        "id": "excel-data",
+        "description": "Excel清洗与对账。读取 references/advanced-office.md；遵循宿主工具规则。按任务契约记录输入、输出、证据及限制；不得宣称未经验证的结果。",
+        "mode": "subagent",
         "prompt": {
-          "file": "./agents/office-meeting.txt"
+          "file": "./agents/excel-data.md"
         },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_edit",
+          "office_document_export"
+        ],
         "permission": {
           "*": "ask",
-          "question": "allow",
           "read": "allow",
+          "question": "allow",
           "skill": {
             "*": "deny",
-            "office-suite_office-meeting": "allow",
-            "office-suite_office-router": "allow",
-            "office-suite_office-knowledge": "allow",
-            "office-suite_office-data": "allow",
-            "office-suite_anthropic-docx": "allow",
-            "office-suite_anthropic-pdf": "allow"
+            "office-suite_office-copilot": "allow"
           }
         },
         "options": {
-          "displayName": "AI 会议",
-          "category": "办公模式",
-          "modeGroup": "office",
-          "scene": "meeting",
-          "defaultSkill": "office-suite_office-meeting"
+          "displayName": "Excel清洗与对账"
         }
       },
       {
-        "id": "office-knowledge",
-        "description": "对用户提供的多来源资料做有出处的摘要、比较、索引和FAQ；不负责长文档代写或定量计算。",
-        "mode": "primary",
+        "id": "excel-formula",
+        "description": "Excel公式。读取 references/advanced-office.md；遵循宿主工具规则。按任务契约记录输入、输出、证据及限制；不得宣称未经验证的结果。",
+        "mode": "subagent",
         "prompt": {
-          "file": "./agents/office-knowledge.txt"
+          "file": "./agents/excel-formula.md"
         },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_edit",
+          "office_document_export"
+        ],
         "permission": {
           "*": "ask",
-          "question": "allow",
           "read": "allow",
+          "question": "allow",
           "skill": {
             "*": "deny",
-            "office-suite_office-knowledge": "allow",
-            "office-suite_office-data": "allow",
-            "office-suite_anthropic-docx": "allow",
-            "office-suite_anthropic-pdf": "allow",
-            "office-suite_anthropic-pptx": "allow",
-            "office-suite_anthropic-xlsx": "allow",
-            "office-suite_office-router": "allow"
+            "office-suite_office-copilot": "allow"
           }
         },
         "options": {
-          "displayName": "AI 资料库",
-          "category": "办公模式",
-          "modeGroup": "office",
-          "scene": "knowledge",
-          "defaultSkill": "office-suite_office-knowledge"
+          "displayName": "Excel公式"
         }
       },
       {
-        "id": "office-task",
-        "description": "把目标拆成可验收任务并规划优先级、依赖、风险和节奏；默认给计划草案，不操作外部任务系统。",
-        "mode": "primary",
+        "id": "finance",
+        "description": "财务管理角色",
+        "mode": "subagent",
         "prompt": {
-          "file": "./agents/office-task.txt"
+          "file": "./agents/finance.md"
         },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_export",
+          "office_pptx_read"
+        ],
         "permission": {
           "*": "ask",
-          "question": "allow",
           "read": "allow",
+          "question": "allow",
           "skill": {
             "*": "deny",
-            "office-suite_office-task": "allow",
-            "office-suite_office-router": "allow",
-            "office-suite_office-knowledge": "allow",
-            "office-suite_office-data": "allow",
-            "office-suite_anthropic-docx": "allow",
-            "office-suite_anthropic-pdf": "allow",
-            "office-suite_anthropic-xlsx": "allow"
+            "office-suite_office-copilot": "allow"
           }
         },
         "options": {
-          "displayName": "AI 任务",
-          "category": "办公模式",
-          "modeGroup": "office",
-          "scene": "task",
-          "defaultSkill": "office-suite_office-task"
+          "displayName": "财务分析"
         }
       },
       {
-        "id": "office-communication",
-        "description": "起草/改写邮件、回复、通知、协作消息与商务表达；默认只提供文本，不代发或擅自承诺。",
-        "mode": "primary",
+        "id": "hr",
+        "description": "人力资源角色",
+        "mode": "subagent",
         "prompt": {
-          "file": "./agents/office-communication.txt"
+          "file": "./agents/hr.md"
         },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_export",
+          "office_pptx_read"
+        ],
         "permission": {
           "*": "ask",
-          "question": "allow",
           "read": "allow",
+          "question": "allow",
           "skill": {
             "*": "deny",
-            "office-suite_office-communication": "allow",
-            "office-suite_office-router": "allow",
-            "office-suite_office-knowledge": "allow",
-            "office-suite_office-data": "allow",
-            "office-suite_anthropic-docx": "allow",
-            "office-suite_anthropic-pdf": "allow"
+            "office-suite_office-copilot": "allow"
           }
         },
         "options": {
-          "displayName": "AI 沟通",
-          "category": "办公模式",
-          "modeGroup": "office",
-          "scene": "communication",
-          "defaultSkill": "office-suite_office-communication"
+          "displayName": "人力资源"
+        }
+      },
+      {
+        "id": "knowledge-management",
+        "description": "SOP、FAQ、知识库。",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/knowledge-management.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_export"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "知识管理"
+        }
+      },
+      {
+        "id": "layout-reconstruction",
+        "description": "版式重建。读取 references/advanced-office.md；遵循宿主工具规则。按任务契约记录输入、输出、证据及限制；不得宣称未经验证的结果。",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/layout-reconstruction.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_pptx_read",
+          "office_pptx_edit",
+          "office_document_read",
+          "office_document_export"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "版式重建"
+        }
+      },
+      {
+        "id": "legal",
+        "description": "法务合规角色",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/legal.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_export"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "合同初审"
+        }
+      },
+      {
+        "id": "marketing",
+        "description": "市场运营角色",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/marketing.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_edit",
+          "office_document_export"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "市场运营"
+        }
+      },
+      {
+        "id": "meeting",
+        "description": "议程、纪要、决策、行动项。",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/meeting.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_export"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "会议管理"
+        }
+      },
+      {
+        "id": "office-advanced-editor",
+        "description": "文档精细编辑。读取 references/advanced-office.md；遵循宿主工具规则。按任务契约记录输入、输出、证据及限制；不得宣称未经验证的结果。",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/office-advanced-editor.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_edit",
+          "office_document_export",
+          "office_pptx_read",
+          "office_pptx_edit"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "文档精细编辑"
+        }
+      },
+      {
+        "id": "office-compatibility",
+        "description": "兼容性复核。读取 references/advanced-office.md；遵循宿主工具规则。按任务契约记录输入、输出、证据及限制；不得宣称未经验证的结果。",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/office-compatibility.md"
+        },
+        "tools": [
+          "skill",
+          "read",
+          "office_document_read",
+          "office_pptx_read"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "兼容性复核"
+        }
+      },
+      {
+        "id": "office-conversion",
+        "description": "格式转换。读取 references/advanced-office.md；遵循宿主工具规则。按任务契约记录输入、输出、证据及限制；不得宣称未经验证的结果。",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/office-conversion.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_edit",
+          "office_document_export",
+          "office_pptx_read",
+          "office_pptx_edit"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "格式转换"
+        }
+      },
+      {
+        "id": "pdf",
+        "description": "PDF办公角色",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/pdf.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_edit",
+          "office_document_export",
+          "office_pptx_read",
+          "office_pptx_edit"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "PDF处理"
+        }
+      },
+      {
+        "id": "personal-productivity",
+        "description": "计划、日报、周报、待办。",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/personal-productivity.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_edit",
+          "office_document_export"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "个人计划"
+        }
+      },
+      {
+        "id": "presentation",
+        "description": "创建、编辑、美化、转换PPT。",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/presentation.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_pptx_read",
+          "office_pptx_edit",
+          "office_document_read",
+          "office_document_export"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "演示设计"
+        }
+      },
+      {
+        "id": "procurement",
+        "description": "采购供应商角色",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/procurement.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_export",
+          "office_pptx_read"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "采购比价"
+        }
+      },
+      {
+        "id": "product-management",
+        "description": "需求分析、PRD、功能清单、Agent设计。",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/product-management.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_export"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "产品需求"
+        }
+      },
+      {
+        "id": "project-management",
+        "description": "WBS、计划、风险、进度。",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/project-management.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_export"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "项目管理"
+        }
+      },
+      {
+        "id": "research",
+        "description": "行业、竞品、政策、事实核查。",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/research.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_export",
+          "websearch",
+          "webfetch",
+          "knowledge_search"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "调研分析"
+        }
+      },
+      {
+        "id": "reviewer",
+        "description": "质量审查 Agent",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/reviewer.md"
+        },
+        "tools": [
+          "skill",
+          "read",
+          "office_document_read",
+          "office_pptx_read"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "交付复核"
+        }
+      },
+      {
+        "id": "sales",
+        "description": "销售客户角色",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/sales.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_export",
+          "office_pptx_read"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "销售管理"
+        }
+      },
+      {
+        "id": "security-compliance",
+        "description": "脱敏、合同初审、敏感信息识别。",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/security-compliance.md"
+        },
+        "tools": [
+          "skill",
+          "read",
+          "office_document_read",
+          "office_pptx_read"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "安全与合规"
+        }
+      },
+      {
+        "id": "spreadsheet",
+        "description": "清洗、匹配、汇总、公式、预算、台账。",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/spreadsheet.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_edit",
+          "office_document_export"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "电子表格"
+        }
+      },
+      {
+        "id": "strategy",
+        "description": "战略经营角色",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/strategy.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_export"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "战略分析"
+        }
+      },
+      {
+        "id": "visualization",
+        "description": "数据可视化角色",
+        "mode": "subagent",
+        "prompt": {
+          "file": "./agents/visualization.md"
+        },
+        "tools": [
+          "read",
+          "skill",
+          "office_document_read",
+          "office_document_export",
+          "office_pptx_read"
+        ],
+        "permission": {
+          "*": "ask",
+          "read": "allow",
+          "question": "allow",
+          "skill": {
+            "*": "deny",
+            "office-suite_office-copilot": "allow"
+          }
+        },
+        "options": {
+          "displayName": "数据可视化"
         }
       }
     ],
     "skills": [
       {
-        "id": "office-router",
-        "description": "Internal Office Workbench routing contract: choose one lead agent/skill, resolve overlaps, compose compound office tasks, and avoid duplicate or contradictory outputs.",
+        "id": "office-copilot",
+        "description": "Office Copilot 办公工作台。统一调度 34 个专业角色，处理文档、表格、演示、PDF、经营分析、项目协作与批量办公。",
         "source": {
-          "file": "./skills/office-router/SKILL.md"
+          "file": "./SKILL.md"
         }
-      },
-      {
-        "id": "office-document",
-        "description": "Long-form document drafting, rewriting, editing and review (reports, proposals, PRDs); not the lead for PPTX, data analysis, source synthesis or meeting minutes.",
-        "source": {
-          "file": "./skills/office-document/SKILL.md"
-        }
-      },
-      {
-        "id": "office-ppt",
-        "description": "Lead for presentation outlines and PPT/PPTX creation, reconstruction, beautification or native editing; use bundled PPT Master for actual deck files.",
-        "source": {
-          "file": "./skills/office-ppt/SKILL.md"
-        }
-      },
-      {
-        "id": "office-data",
-        "description": "Quantitative CSV/Excel/table cleaning, calculations, pivots, trends and chart recommendations; not general prose editing or qualitative source synthesis.",
-        "source": {
-          "file": "./skills/office-data/SKILL.md"
-        }
-      },
-      {
-        "id": "office-design",
-        "description": "Visual direction and specifications for posters, covers, assets, palettes and layouts; support skill only when PPTX or web is the requested primary deliverable.",
-        "source": {
-          "file": "./skills/office-design/SKILL.md"
-        }
-      },
-      {
-        "id": "office-web",
-        "description": "Standalone HTML dashboards, trackers, customer tools and single-page prototypes; does not imply deployment or live data integration.",
-        "source": {
-          "file": "./skills/office-web/SKILL.md"
-        }
-      },
-      {
-        "id": "office-meeting",
-        "description": "Faithful meeting records from transcripts/agendas: summaries, explicit decisions, disagreements and action items; planning suggestions remain separate from decisions.",
-        "source": {
-          "file": "./skills/office-meeting/SKILL.md"
-        }
-      },
-      {
-        "id": "office-knowledge",
-        "description": "Source-grounded summary, comparison, indexing and FAQ across supplied materials; not the lead for long-form drafting or numeric analysis.",
-        "source": {
-          "file": "./skills/office-knowledge/SKILL.md"
-        }
-      },
-      {
-        "id": "office-task",
-        "description": "Execution planning: task decomposition, priorities, dependencies, risks and cadence; suggestions are not commitments and no external task system is changed.",
-        "source": {
-          "file": "./skills/office-task/SKILL.md"
-        }
-      },
-      {
-        "id": "office-communication",
-        "description": "Draft and revise emails, replies, notices, collaboration messages and business communications; text only by default, never send on the user's behalf.",
-        "source": {
-          "file": "./skills/office-communication/SKILL.md"
-        }
-      },
-      {
-        "id": "ppt-workflow",
-        "description": "Generate editable PPTX presentations, reconstruct or beautify slides, create reusable templates, and edit native PPTX with the NovaWay-maintained PPT Master resources bundled in Office Suite.",
-        "source": {
-          "file": "./skills/ppt-workflow/SKILL.md"
-        }
-      },
-      {
-        "id": "anthropic-docx",
-        "description": "Anthropic 官方 DOCX 创建、读取、编辑与审阅技能。适用于 Word 文档和模板。",
-        "source": {
-          "file": "./skills/anthropic-docx/SKILL.md"
-        }
-      },
-      {
-        "id": "anthropic-pdf",
-        "description": "Anthropic 官方 PDF 读取、抽取、生成、表单和 OCR 处理指南。",
-        "source": {
-          "file": "./skills/anthropic-pdf/SKILL.md"
-        }
-      },
-      {
-        "id": "anthropic-pptx",
-        "description": "Anthropic 官方 PPTX 读取、结构化生成、模板编辑与质量检查技能。",
-        "source": {
-          "file": "./skills/anthropic-pptx/SKILL.md"
-        }
-      },
-      {
-        "id": "anthropic-xlsx",
-        "description": "Anthropic 官方 XLSX 数据清洗、公式、格式、图表和重算技能。",
-        "source": {
-          "file": "./skills/anthropic-xlsx/SKILL.md"
-        }
-      }
-    ],
-    "tools": [
-      {
-        "id": "workbench-status",
-        "description": "Report the installed Office Workbench capabilities and its integrated PPT Master skill.",
-        "parameters": {
-          "type": "object",
-          "properties": {},
-          "additionalProperties": false
-        },
-        "entry": "./tools/workbench-status.mjs"
       }
     ],
     "commands": [
       {
         "id": "office-workbench-check",
-        "description": "Check the installed Office Workbench and its built-in PPT Workflow capability.",
-        "template": "检查办公工作台当前已安装的 Agent、Skill、Tool、Command 和 PPT 能力。",
-        "agent": "office-suite_office-document"
+        "description": "检查办公工具与脚本环境",
+        "template": "加载办公技能，列出本会话可见的文档、演示、导出和委派工具，查询 skill_python 状态。只读检查，不安装依赖。",
+        "agent": "office-suite_coordinator"
       }
     ]
   },
-  "$schema": "../../catalog/schema/manifest.schema.json",
-  "engines": {
-    "novaway": ">=0.0.0"
-  }
+  "activationEvents": [
+    "onStartup"
+  ]
 }

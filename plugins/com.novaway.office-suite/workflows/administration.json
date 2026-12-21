@@ -1,0 +1,27 @@
+{
+  "id": "administration",
+  "scope": "制度、公文、资产、办公用品",
+  "steps": [
+    {
+      "id": "intake",
+      "role": "coordinator"
+    },
+    {
+      "id": "execute",
+      "role": "administration",
+      "depends_on": [
+        "intake"
+      ]
+    },
+    {
+      "id": "review",
+      "role": "reviewer",
+      "depends_on": [
+        "execute"
+      ]
+    }
+  ],
+  "acceptance": "确认适用范围、审批权限、资产编号和版本",
+  "output": "制度或台账",
+  "status": "unverified"
+}

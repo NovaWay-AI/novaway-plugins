@@ -1,0 +1,27 @@
+{
+  "id": "pdf",
+  "scope": "合并拆分、文本提取、转换、脱敏",
+  "steps": [
+    {
+      "id": "intake",
+      "role": "coordinator"
+    },
+    {
+      "id": "execute",
+      "role": "pdf",
+      "depends_on": [
+        "intake"
+      ]
+    },
+    {
+      "id": "review",
+      "role": "reviewer",
+      "depends_on": [
+        "execute"
+      ]
+    }
+  ],
+  "acceptance": "核对页序、文本层、权限及隐藏内容；扫描件需明确OCR限制",
+  "output": "PDF或提取文本",
+  "status": "unverified"
+}

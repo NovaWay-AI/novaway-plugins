@@ -1,0 +1,23 @@
+{
+  "company_name": "",
+  "industry": "",
+  "locale": "zh-CN",
+  "timezone": "",
+  "currency": "",
+  "brand": {
+    "colors": [],
+    "fonts": []
+  },
+  "default_formats": {
+    "document": "docx",
+    "spreadsheet": "xlsx",
+    "presentation": "pptx"
+  },
+  "approval_required": [
+    "send",
+    "publish",
+    "delete",
+    "share"
+  ],
+  "glossary": {}
+}

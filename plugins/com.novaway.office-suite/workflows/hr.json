@@ -1,0 +1,27 @@
+{
+  "id": "hr",
+  "scope": "招聘、培训、绩效、人力盘点",
+  "steps": [
+    {
+      "id": "intake",
+      "role": "coordinator"
+    },
+    {
+      "id": "execute",
+      "role": "hr",
+      "depends_on": [
+        "intake"
+      ]
+    },
+    {
+      "id": "review",
+      "role": "reviewer",
+      "depends_on": [
+        "execute"
+      ]
+    }
+  ],
+  "acceptance": "最小化个人数据；不推断敏感属性；重要人员决策交人工",
+  "output": "人力统计或计划",
+  "status": "unverified"
+}

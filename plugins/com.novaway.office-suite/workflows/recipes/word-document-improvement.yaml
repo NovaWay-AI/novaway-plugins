@@ -1,0 +1,32 @@
+id: office.word.improve
+name: Improve an existing Word document
+input:
+  required: [filePath, improvementGoal]
+steps:
+  - id: read
+    tool: office_document_read
+    args: {filePath: "$input.filePath"}
+    output: documentStructure
+  - id: plan
+    action: analyze_structure_and_create_minimal_edit_plan
+    requires: [documentStructure, "$input.improvementGoal"]
+  - id: permission
+    action: confirm_edit_scope_and_permission
+    requires: [plan]
+  - id: edit
+    tool: office_document_edit
+    args:
+      filePath: "$input.filePath"
+      ops: "$plan.supportedOfficeOps"
+    requires: [permission]
+  - id: verify
+    tool: office_document_read
+    args: {filePath: "$input.filePath"}
+    requires: [edit]
+  - id: report
+    action: compare_before_after_and_report_unsupported_items
+    requires: [documentStructure, verify]
+rules:
+  - Do not invent unsupported OfficeOp variants.
+  - Preserve unrelated paragraphs and table content.
+  - If the requested edit cannot be represented by the host operation contract, explain and do not silently approximate.

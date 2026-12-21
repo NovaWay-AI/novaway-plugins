@@ -27,7 +27,7 @@ out = root / "dist"
 out.mkdir(exist_ok=True)
 archive = out / f"{package_name}-{version}.zip"
 files = sorted(
-    (path for path in package_dir.rglob("*") if path.is_file()),
+    (path for path in package_dir.rglob("*") if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc"),
     key=lambda path: path.relative_to(package_dir).as_posix(),
 )
 compression = zipfile.ZIP_STORED if use_stored else zipfile.ZIP_DEFLATED

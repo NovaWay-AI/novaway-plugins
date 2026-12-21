@@ -1,0 +1,35 @@
+id: office.excel.analyze
+name: Analyze an Excel workbook
+input:
+  required: [filePath, analysisGoal]
+steps:
+  - id: read
+    tool: office_document_read
+    args: {filePath: "$input.filePath"}
+    output: workbookStructure
+  - id: analyze
+    action: profile_sheets_headers_formulas_and_data_quality
+    requires: [workbookStructure]
+  - id: plan
+    action: generate_only_host_supported_xlsx_operations
+    requires: [analyze, "$input.analysisGoal"]
+  - id: permission
+    action: confirm_write_scope
+    requires: [plan]
+  - id: edit
+    tool: office_document_edit
+    args:
+      filePath: "$input.filePath"
+      ops: "$plan.supportedOfficeOps"
+    requires: [permission]
+  - id: verify
+    tool: office_document_read
+    args: {filePath: "$input.filePath"}
+    requires: [edit]
+  - id: report
+    action: report_metrics_formula_status_and_calculation_limitations
+    requires: [analyze, verify]
+rules:
+  - Do not claim formula results are recalculated unless an actual calculation backend verifies them.
+  - Preserve source data and existing formulas outside the requested scope.
+  - If creating charts or pivot tables is not supported by the host tool contract, state the limitation rather than fabricate success.

@@ -1,0 +1,27 @@
+{
+  "id": "procurement",
+  "scope": "询价、比价、供应商评估",
+  "steps": [
+    {
+      "id": "intake",
+      "role": "coordinator"
+    },
+    {
+      "id": "execute",
+      "role": "procurement",
+      "depends_on": [
+        "intake"
+      ]
+    },
+    {
+      "id": "review",
+      "role": "reviewer",
+      "depends_on": [
+        "execute"
+      ]
+    }
+  ],
+  "acceptance": "统一规格、含税口径、交付条件；保留证据；不自动下单",
+  "output": "比价表或采购计划",
+  "status": "unverified"
+}

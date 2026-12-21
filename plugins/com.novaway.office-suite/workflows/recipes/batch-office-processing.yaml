@@ -1,0 +1,30 @@
+id: office.batch.process
+name: Batch process office files safely
+input:
+  required: [filePaths, task]
+steps:
+  - id: inventory
+    action: enumerate_files_under_authorized_workspace_and_detect_formats
+  - id: classify
+    action: group_by_format_and_supported_tool_route
+    requires: [inventory]
+  - id: preview
+    action: create_per_file_plan_and_estimate_mutation_risk
+    requires: [classify, "$input.task"]
+  - id: approval
+    action: obtain_confirmation_for_bulk_mutations
+    requires: [preview]
+  - id: process
+    action: execute_files_with_bounded_concurrency_and_per_file_status
+    requires: [approval]
+  - id: verify
+    action: reread_each_output_and_compare_expected_changes
+    requires: [process]
+  - id: report
+    action: report_success_failure_skipped_and_recovery_per_file
+    requires: [verify]
+rules:
+  - Do not run concurrent writes against the same file.
+  - Use bounded concurrency and respect host tool concurrency capabilities.
+  - Never delete or overwrite originals unless explicitly approved.
+  - Keep a manifest of input, output, status, and validation evidence.

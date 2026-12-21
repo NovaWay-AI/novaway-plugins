@@ -1,0 +1,27 @@
+{
+  "id": "diagrams",
+  "scope": "流程图、架构图、组织图、时间轴",
+  "steps": [
+    {
+      "id": "intake",
+      "role": "coordinator"
+    },
+    {
+      "id": "execute",
+      "role": "diagrams",
+      "depends_on": [
+        "intake"
+      ]
+    },
+    {
+      "id": "review",
+      "role": "reviewer",
+      "depends_on": [
+        "execute"
+      ]
+    }
+  ],
+  "acceptance": "先定义节点及边；核对连接方向、分支和层级；PPT使用原生形状连接线",
+  "output": "可编辑PPTX或结构化图源",
+  "status": "unverified"
+}

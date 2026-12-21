@@ -41,24 +41,23 @@
     {
       "packageId": "com.novaway.office-suite",
       "name": "office-suite",
-      "version": "0.3.2",
-      "description": "NovaWay 办公工作台：文档、演示、数据、视觉、网页、会议、资料、任务、沟通，以及 Anthropic 官方 DOCX/PDF/PPTX/XLSX 文档技能和内置 PPT Master。",
+      "version": "4.4.0",
+      "description": "Office Copilot 办公工作台。由一个主控调度 34 个专业角色，支持合同对照、表格对账、经营汇报、会议跟进和跨文件交付。",
       "path": "plugins/com.novaway.office-suite",
       "categories": [
         "office",
-        "productivity"
+        "productivity",
+        "automation"
       ],
       "capabilities": [
         "agents",
         "commands",
-        "skills",
-        "tools"
+        "skills"
       ],
       "marketTypes": [
         "agents",
         "commands",
         "skills",
-        "tools",
         "workbench"
       ],
       "runtimeTargets": [

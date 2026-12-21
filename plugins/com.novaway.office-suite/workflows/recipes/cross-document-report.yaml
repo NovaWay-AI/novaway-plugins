@@ -1,0 +1,30 @@
+id: office.cross_document.report
+name: Generate a report and presentation from source workbook
+input:
+  required: [sourceWorkbook, reportPath, presentationPath, businessQuestion]
+steps:
+  - id: read_source
+    tool: office_document_read
+    args: {filePath: "$input.sourceWorkbook"}
+  - id: validate_source
+    action: validate_headers_totals_missing_values_and_formula_status
+    requires: [read_source]
+  - id: derive_metrics
+    action: calculate_metrics_with_traceable_source_ranges
+    requires: [validate_source]
+  - id: create_report
+    action: create_report_using_host_supported_docx_operations_or_template
+    requires: [derive_metrics]
+  - id: create_presentation
+    action: create_presentation_using_host_supported_pptx_operations
+    requires: [derive_metrics]
+  - id: verify_consistency
+    action: compare_all_reported_numbers_to_derived_metrics
+    requires: [create_report, create_presentation]
+  - id: deliver
+    action: list_each_output_path_status_and_unverified_items
+    requires: [verify_consistency]
+rules:
+  - Each output is independently saved and verified.
+  - Do not claim a global transaction across source workbook, report, and presentation.
+  - If creation requires an unsupported operation, report the blocker and do not fabricate the artifact.

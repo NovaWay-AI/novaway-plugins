@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "goal",
+    "agent",
+    "inputs",
+    "outputs",
+    "acceptance",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "goal": {
+      "type": "string"
+    },
+    "agent": {
+      "type": "string"
+    },
+    "inputs": {
+      "type": "array"
+    },
+    "outputs": {
+      "type": "array"
+    },
+    "acceptance": {
+      "type": "array"
+    },
+    "depends_on": {
+      "type": "array"
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "running",
+        "completed",
+        "partial",
+        "blocked"
+      ]
+    },
+    "evidence": {
+      "type": "array"
+    },
+    "limitations": {
+      "type": "array"
+    }
+  }
+}

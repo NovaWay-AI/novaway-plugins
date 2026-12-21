@@ -1,0 +1,27 @@
+{
+  "id": "marketing",
+  "scope": "活动、营销、复盘",
+  "steps": [
+    {
+      "id": "intake",
+      "role": "coordinator"
+    },
+    {
+      "id": "execute",
+      "role": "marketing",
+      "depends_on": [
+        "intake"
+      ]
+    },
+    {
+      "id": "review",
+      "role": "reviewer",
+      "depends_on": [
+        "execute"
+      ]
+    }
+  ],
+  "acceptance": "明确目标受众、预算、渠道、转化口径及实验假设",
+  "output": "活动方案或复盘",
+  "status": "unverified"
+}

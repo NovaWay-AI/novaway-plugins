@@ -1,0 +1,27 @@
+{
+  "id": "visualization",
+  "scope": "仪表盘、指标卡、图表",
+  "steps": [
+    {
+      "id": "intake",
+      "role": "coordinator"
+    },
+    {
+      "id": "execute",
+      "role": "visualization",
+      "depends_on": [
+        "intake"
+      ]
+    },
+    {
+      "id": "review",
+      "role": "reviewer",
+      "depends_on": [
+        "execute"
+      ]
+    }
+  ],
+  "acceptance": "核对单位、分母、轴范围、缺失值和源数据；不使用误导性比例",
+  "output": "原生图表或仪表盘",
+  "status": "unverified"
+}

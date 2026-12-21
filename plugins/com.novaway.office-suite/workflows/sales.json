@@ -1,0 +1,27 @@
+{
+  "id": "sales",
+  "scope": "商机、报价、销售分析",
+  "steps": [
+    {
+      "id": "intake",
+      "role": "coordinator"
+    },
+    {
+      "id": "execute",
+      "role": "sales",
+      "depends_on": [
+        "intake"
+      ]
+    },
+    {
+      "id": "review",
+      "role": "reviewer",
+      "depends_on": [
+        "execute"
+      ]
+    }
+  ],
+  "acceptance": "核对金额、税率、有效期和客户授权；不擅自承诺",
+  "output": "报价或销售报告",
+  "status": "unverified"
+}

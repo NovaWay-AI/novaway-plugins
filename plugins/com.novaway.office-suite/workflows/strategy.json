@@ -1,0 +1,27 @@
+{
+  "id": "strategy",
+  "scope": "OKR、KPI、经营复盘",
+  "steps": [
+    {
+      "id": "intake",
+      "role": "coordinator"
+    },
+    {
+      "id": "execute",
+      "role": "strategy",
+      "depends_on": [
+        "intake"
+      ]
+    },
+    {
+      "id": "review",
+      "role": "reviewer",
+      "depends_on": [
+        "execute"
+      ]
+    }
+  ],
+  "acceptance": "区分事实与假设；核对目标、基线、责任人和周期",
+  "output": "经营报告",
+  "status": "unverified"
+}

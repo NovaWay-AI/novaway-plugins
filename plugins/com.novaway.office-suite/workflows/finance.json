@@ -1,0 +1,27 @@
+{
+  "id": "finance",
+  "scope": "预算、成本、现金流、对账",
+  "steps": [
+    {
+      "id": "intake",
+      "role": "coordinator"
+    },
+    {
+      "id": "execute",
+      "role": "finance",
+      "depends_on": [
+        "intake"
+      ]
+    },
+    {
+      "id": "review",
+      "role": "reviewer",
+      "depends_on": [
+        "execute"
+      ]
+    }
+  ],
+  "acceptance": "统一币种期间及会计口径；检查勾稽关系；不代替审计",
+  "output": "财务模型及差异表",
+  "status": "unverified"
+}

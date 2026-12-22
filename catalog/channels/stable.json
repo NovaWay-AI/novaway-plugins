@@ -9,9 +9,9 @@
     {
       "packageId": "com.novaway.office-suite",
       "name": "NovaWay Office Workbench",
-      "version": "4.4.3",
+      "version": "4.4.4",
       "description": "Office Copilot 办公工作台。由一个主控调度 34 个专业角色，支持合同对照、表格对账、经营汇报、会议跟进和跨文件交付。",
-      "longDescription": "Office Copilot 4.4.3 在支持的 NovaWay 版本中优先直接创建可编辑的 Word 表格、Excel 公式和 PowerPoint 图表。已有文件先读取再局部编辑，旧版宿主可继续使用插件内置生成器。",
+      "longDescription": "支持可见的阶段进度说明、Word 排版验收和 PPT 汇报版式选择。优先使用宿主原生工具制作并复核可编辑文件。",
       "author": "NovaWay-AI",
       "repository": "https://gitee.com/NovaWay-AI/novaway-plugins",
       "license": "MIT",
@@ -52,16 +52,16 @@
       ],
       "permissions": [],
       "dependencies": {},
-      "releaseNotes": "Office Copilot 4.4.3 在支持的 NovaWay 版本中优先直接创建可编辑的 Word 表格、Excel 公式和 PowerPoint 图表。已有文件先读取再局部编辑，旧版宿主可继续使用插件内置生成器。",
+      "releaseNotes": "支持可见的阶段进度说明、Word 排版验收和 PPT 汇报版式选择。优先使用宿主原生工具制作并复核可编辑文件。",
       "artifacts": [
         {
           "type": "archive",
-          "url": "https://gitee.com/NovaWay-AI/novaway-plugins/releases/download/com.novaway.office-suite-v4.4.3/com.novaway.office-suite-4.4.3.zip",
+          "url": "https://gitee.com/NovaWay-AI/novaway-plugins/releases/download/com.novaway.office-suite-v4.4.4/com.novaway.office-suite-4.4.4.zip",
           "repository": "NovaWay-AI/novaway-plugins",
-          "tag": "com.novaway.office-suite-v4.4.3",
-          "asset": "com.novaway.office-suite-4.4.3.zip",
-          "sha256": "05cf1a90e5ea1f15a0eaa7e1a92fb66203fc48a1b6e4cbd33202c4e86be6811d",
-          "size": 170594
+          "tag": "com.novaway.office-suite-v4.4.4",
+          "asset": "com.novaway.office-suite-4.4.4.zip",
+          "sha256": "37ac03628935abd3929779641974655893cf63a9c3b7c7296fdad1c43056eebb",
+          "size": 172790
         }
       ],
       "marketTypes": [

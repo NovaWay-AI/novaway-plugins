@@ -1,6 +1,6 @@
 {
   "name": "office-suite",
-  "version": "4.4.3",
+  "version": "4.4.4",
   "apiVersion": 2,
   "kind": "declarative",
   "description": "Office Copilot 办公工作台。由一个主控调度 34 个专业角色，支持合同对照、表格对账、经营汇报、会议跟进和跨文件交付。",
@@ -151,7 +151,7 @@
       },
       {
         "id": "coordinator",
-        "description": "统一处理办公任务，协调专业角色，复核并交付文件。",
+        "description": "统一处理办公任务，展示制作进度、协调专业角色并复核交付文件。",
         "mode": "primary",
         "prompt": {
           "file": "./agents/coordinator.md"
@@ -215,6 +215,20 @@
           "officeCoordinator": true,
           "defaultSkill": "office-suite_office-copilot",
           "officeStarters": [
+            {
+              "group": "演示模板",
+              "scene": "ppt",
+              "title": "管理层决策汇报",
+              "detail": "PPT · 决策简报",
+              "prompt": "使用管理层决策汇报模板制作可编辑 PPT。先说明制作计划，再按结论、依据、方案对比、风险、决策请求组织页面。使用 brief 和 compare 版式，标注数据来源。缺少材料时询问。"
+            },
+            {
+              "group": "演示模板",
+              "scene": "ppt",
+              "title": "项目进展汇报",
+              "detail": "PPT · 里程碑与风险",
+              "prompt": "使用项目进展汇报模板制作可编辑 PPT。按目标、进度、里程碑、风险、下一步组织页面。使用 standard、compare 版式，保留来源。先说明制作计划。"
+            },
             {
               "group": "常用",
               "scene": "document",

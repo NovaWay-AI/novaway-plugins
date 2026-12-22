@@ -41,7 +41,7 @@
     {
       "packageId": "com.novaway.office-suite",
       "name": "office-suite",
-      "version": "4.4.3",
+      "version": "4.4.4",
       "description": "Office Copilot 办公工作台。由一个主控调度 34 个专业角色，支持合同对照、表格对账、经营汇报、会议跟进和跨文件交付。",
       "path": "plugins/com.novaway.office-suite",
       "categories": [
